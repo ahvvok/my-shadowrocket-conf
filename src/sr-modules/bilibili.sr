@@ -1,5 +1,5 @@
-!name = 去广告 - 哔哩哔哩
-!desc = 去除哔哩哔哩的广告
+#!name = 去广告 - 哔哩哔哩
+#!desc = 去除哔哩哔哩的广告
 
 [Rule]
 DOMAIN,cm.bilibili.com,REJECT
