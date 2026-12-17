@@ -68,6 +68,19 @@ function shadowrocket({baseUrl, modules}) {
         input: Object.fromEntries(scripts)
       }
     },
+    async buildEnd() {
+      // generate _headers
+      const sources = [
+        "/*sr",
+        "  Content-Type: text/plain; charset=utf-8",
+        "  X-Content-Type-Options: nosniff"
+      ]
+      this.emitFile({
+        type: "asset",
+        fileName: "_headers",
+        source: sources.join("\r\n")
+      })
+    },
     async writeBundle(options) {
       const outDir = path.resolve(options.output?.dir ?? "dist")
       fs.mkdirSync(outDir, { recursive: true })
@@ -121,6 +134,7 @@ export default defineConfig({
     minify: true,
     cleanDir: true,
     format: "commonjs",
+    codeSplitting: false,
     entryFileNames: "[name].js"
   },
 })

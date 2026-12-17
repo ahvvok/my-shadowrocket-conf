@@ -6,9 +6,9 @@ DOMAIN,cm.bilibili.com,REJECT
 DOMAIN,httpdns.bilivideo.com,REJECT
 
 [Script]
-bilibili = type=http-response,engine=jsc,pattern=^https?://(.+).bilibili.com(:[0-9]+)?/,script-path=./scripts/bilibili.response.js,requires-body=true,binary-mode=true,timeout=10
-bilibili-api = type=http-response,engine=jsc,pattern=^https?://(.+).biliapi.net(:[0-9]+)?/,script-path=./scripts/bilibili.response.js,requires-body=true,binary-mode=true,timeout=10
-bilibili-video = type=http-response,engine=jsc,pattern=^https?://(.+).bilivideo.com(:[0-9]+)?/,script-path=./scripts/bilibili.response.js,requires-body=true,binary-mode=true,timeout=10
+bilibili = type=http-response,engine=webview,pattern=^https?://(.+).bilibili.com(:[0-9]+)?/,script-path=./scripts/bilibili.response.js,requires-body=true,binary-mode=true,timeout=10
+bilibili-api = type=http-response,engine=webview,pattern=^https?://(.+).biliapi.net(:[0-9]+)?/,script-path=./scripts/bilibili.response.js,requires-body=true,binary-mode=true,timeout=10
+bilibili-video = type=http-response,engine=webview,pattern=^https?://(.+).bilivideo.com(:[0-9]+)?/,script-path=./scripts/bilibili.response.js,requires-body=true,binary-mode=true,timeout=10
 
 [MITM]
 h2 = true

@@ -1,6 +1,5 @@
-import { TextDecoder } from "fastestsmallesttextencoderdecoder"
-
 const toBodyCustomizer = (...bodyCustomizers) => bodyCustomizers.reverse().reduce((bodyCustomizer, factory) => factory(bodyCustomizer), () => ({}))
+const decodeText = (body) => new TextDecoder("utf-8").decode(body)
 
 const splashJsonBodyCustomizer = (next) => (request, response) => {
   const allows = [
@@ -14,7 +13,7 @@ const splashJsonBodyCustomizer = (next) => (request, response) => {
   }
 
   try {
-    const decoded = new TextDecoder().decode(response.body)
+    const decoded = decodeText(response.body)
     const body = JSON.parse(decoded)
 
     if (Object.hasOwn(body.data, "keep_ids")) {
@@ -51,7 +50,7 @@ const adgJsonBodyCustomizer = (next) => (request, response) => {
   }
 
   try {
-    const decoded = new TextDecoder().decode(response.body)
+    const decoded = decodeText(response.body)
     const body = JSON.parse(decoded)
 
     // handle items data
@@ -77,7 +76,7 @@ const mineJsonBodyCustomizer = (next) => (request, response) => {
   }
 
   try {
-    const decoded = new TextDecoder().decode(response.body)
+    const decoded = decodeText(response.body)
     const body = JSON.parse(decoded)
 
     if (Object.hasOwn(body.data, "sections_v2")) {
@@ -129,7 +128,7 @@ const othersJsonBodyCustomizer = (next) => (request, response) => {
   }
 
   try {
-    const decoded = new TextDecoder().decode(response.body)
+    const decoded = decodeText(response.body)
     const body = JSON.parse(decoded)
 
     // handle resource data
