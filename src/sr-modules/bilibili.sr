@@ -1,0 +1,15 @@
+!name = 去广告 - 哔哩哔哩
+!desc = 去除哔哩哔哩的广告
+
+[Rule]
+DOMAIN,cm.bilibili.com,REJECT
+DOMAIN,httpdns.bilivideo.com,REJECT
+
+[Script]
+bilibili = type=http-response,engine=jsc,pattern=^https?://(.+).bilibili.com(:[0-9]+)?/,script-path=./scripts/bilibili.response.js,requires-body=true,binary-mode=true,timeout=10
+bilibili-api = type=http-response,engine=jsc,pattern=^https?://(.+).biliapi.net(:[0-9]+)?/,script-path=./scripts/bilibili.response.js,requires-body=true,binary-mode=true,timeout=10
+bilibili-video = type=http-response,engine=jsc,pattern=^https?://(.+).bilivideo.com(:[0-9]+)?/,script-path=./scripts/bilibili.response.js,requires-body=true,binary-mode=true,timeout=10
+
+[MITM]
+h2 = true
+hostname = %APPEND% *.bilibili.com, bilibili.com, *.biliapi.net, biliapi.net, *.bilivideo.com, bilivideo.com
