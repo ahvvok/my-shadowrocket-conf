@@ -10,7 +10,7 @@ function shadowrocket({baseUrl, modules}) {
 
   async function* linesBy(input, by) {
     const lines = readline.createInterface({
-      input: fs.createReadStream(input),
+      input: fs.createReadStream(input, { encoding: "utf-8" }),
       crlfDelay: Infinity
     })
 
@@ -73,7 +73,7 @@ function shadowrocket({baseUrl, modules}) {
       fs.mkdirSync(outDir, { recursive: true })
       for (const entry of modules) {
         const target = path.resolve(outDir, path.relative(SRC_ROOT, entry))
-        const output = fs.createWriteStream(target)
+        const output = fs.createWriteStream(target, { encoding: "utf-8" })
 
         const byScript = (tag, line) => {
           if (tag !== SCRIPT_TAG || !baseUrl) {
