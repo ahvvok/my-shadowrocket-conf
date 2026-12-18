@@ -2,8 +2,8 @@
 #!desc = 去除哔哩哔哩的广告
 
 [Script]
-bilibili = type= type=http-response,engine=webview,pattern=^https?:\/\/(.+)\.bilibili\.com,script-path=./scripts/bilibili.response.js,requires-body=true,binary-mode=true,timeout=10
-bilibili-api = type= type=http-response,engine=webview,pattern=^https?:\/\/(.+)\.biliapi\.net,script-path=./scripts/bilibili.response.js,requires-body=true,binary-mode=true,timeout=10
+bilibili = type=http-response,engine=webview,pattern=^https?:\/\/(.+)\.bilibili\.com,script-path=./scripts/bilibili.response.js,requires-body=true,binary-mode=true,timeout=10
+bilibili-api = type=http-response,engine=webview,pattern=^https?:\/\/(.+)\.biliapi\.net,script-path=./scripts/bilibili.response.js,requires-body=true,binary-mode=true,timeout=10
 
 [MITM]
 h2 = true

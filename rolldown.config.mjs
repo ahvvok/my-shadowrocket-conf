@@ -104,7 +104,7 @@ function shadowrocket({baseUrl, modules}) {
           }
 
           return [
-            name,
+            name.trim(),
             Object.entries(snippet).map((it) => it.join("=")).join(",")
           ].join("=")
         }
