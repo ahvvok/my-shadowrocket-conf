@@ -51,6 +51,49 @@ const splashJsonBodyCustomizer = (next) => (request, response) => {
   }
 }
 
+// 移除主界面的 Tab 相关组件
+const tabJsonBodyCustomizer = (next) => (request, response) => {
+  const allows = [
+    "app.bilibili.com/x/resource/show/tab",
+    "app.biliapi.net/x/resource/show/tab",
+  ]
+  const allowed = allows.some(((allow) => request.url?.includes(allow)))
+  if (!allowed) {
+    return next(request, response)
+  }
+
+  try {
+    // just keep 直播、推荐、热门、追番、影视、消息、首页、关注、会员购、我的
+    const keep = [39, 40, 41, 3502, 3503, 3510, 177, 179, 3609, 181]
+    return {
+      body: jsonBody(response, (body) => {
+        if (Object.hasOwn(body.data, "tab")) {
+          body.data.tab = body.data.tab
+            .filter((it) => keep.includes(it.id))
+            .map((it, at) => ({...it, pos: at + 1}))
+        }
+
+        if (Object.hasOwn(body.data, "top")) {
+          body.data.top = body.data.top
+            .filter((it) => keep.includes(it.id))
+            .map((it, at) => ({...it, pos: at + 1}))
+        }
+
+        if (Object.hasOwn(body.data, "bottom")) {
+          body.data.bottom = body.data.bottom
+            .filter((it) => keep.includes(it.id))
+            .map((it, at) => ({...it, pos: at + 1}))
+        }
+        return JSON.stringify(body)
+      }),
+      headers: jsonHeaders(response)
+    }
+  } catch (ex) {
+    console.log("[ERROR]", request.url, ex.message)
+    return {}
+  }
+}
+
 // 推荐页
 const recommendJsonBodyCustomizer = (next) => (request, response) => {
   const allows = [
@@ -257,6 +300,7 @@ const jsonBodyCustomizer = (next) => (request, response) => {
 
   const bodyCustomizer = toBodyCustomizer(
     splashJsonBodyCustomizer,
+    tabJsonBodyCustomizer,
     recommendJsonBodyCustomizer,
     playViewJsonBodyCustomizer,
     playViewMaterialsBodyCustomizer,
